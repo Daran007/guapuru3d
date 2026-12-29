@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guapuru3D. Diseño digital, modelos 3D y proyectos de fabricación.">
+  <link rel="canonical" href="https://guapuru3d.com/">
+  <title>Guapuru3D · Diseño digital</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101820; --panel:#17242e; --ink:#edf5f3; --muted:#a7b9c1; --accent:#7ce9c7; --line:#30414c; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+    .wrap { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-size:20px; font-weight:750; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; color:var(--accent); }
+    .links { display:flex; align-items:center; gap:24px; }
+    .links a { color:var(--muted); text-decoration:none; font-size:14px; }
+    .links a:hover { color:var(--accent); }
+    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:32px; padding:72px 0 80px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:clamp(42px,6vw,76px); line-height:1.04; letter-spacing:-.06em; margin:16px 0 20px; }
+    .intro { color:var(--muted); font-size:clamp(17px,2vw,20px); max-width:48ch; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-block; border:1px solid var(--line); border-radius:10px; padding:11px 20px; text-decoration:none; font-weight:650; }
+    .primary { background:var(--accent); border-color:var(--accent); color:#10251f; }
+    .button:hover { filter:brightness(1.12); }
+    .art { border:1px solid var(--line); background:#13232e; border-radius:22px; overflow:hidden; }
+    .art svg { width:100%; display:block; }
+    .art-caption { display:flex; justify-content:space-between; padding:12px 18px; color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-top:1px solid var(--line); }
+    section { padding:52px 0; border-top:1px solid var(--line); scroll-margin-top:16px; }
+    h2 { font-size:clamp(28px,4vw,42px); line-height:1.15; letter-spacing:-.04em; margin:8px 0 12px; }
+    .section-intro { color:var(--muted); max-width:65ch; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    .card svg { display:block; width:100%; background:#1b303c; }
+    .card-body { padding:20px; }
+    h3 { font-size:20px; letter-spacing:-.025em; margin-bottom:6px; }
+    .card p,.about p { color:var(--muted); }
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .contact { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:13px; }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 32px, 560px); }
+      nav { min-height:64px; flex-wrap:wrap; padding:12px 0; }
+      .links { gap:14px; }
+      .hero,.about,.cards { grid-template-columns:1fr; }
+      .hero { padding:38px 0 42px; }
+      section { padding:36px 0; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">
+        <svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 3 35 11.5 35 28.5 20 37 5 28.5 5 11.5Z M5 11.5 20 20 35 11.5 M20 20V37"/>
+        </svg>
+        Guapuru3D
+      </a>
+      <div class="links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre">Acerca de</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">Diseño y fabricación digital</div>
+        <h1>Ideas en tres dimensiones.</h1>
+        <p class="intro">Un espacio para explorar modelos 3D, prototipos y proyectos de diseño digital.</p>
+        <div class="actions">
+          <a class="button primary" href="#proyectos">Ver proyectos</a>
+          <a class="button" href="#contacto">Contactar</a>
+        </div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 480 370" role="img" aria-label="Ilustración geométrica de una pieza tridimensional">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#29414e" stroke-width="1"/></pattern>
+            <linearGradient id="top" x2="1" y2="1"><stop stop-color="#a6f6d9"/><stop offset="1" stop-color="#42b99b"/></linearGradient>
+            <linearGradient id="left" x2="1" y2="1"><stop stop-color="#338d82"/><stop offset="1" stop-color="#1d5357"/></linearGradient>
+            <linearGradient id="right" x2="1" y2="1"><stop stop-color="#40bfa1"/><stop offset="1" stop-color="#256e65"/></linearGradient>
+          </defs>
+          <rect width="480" height="370" fill="url(#grid)"/>
+          <ellipse cx="245" cy="300" rx="150" ry="30" fill="#0c171e" opacity=".7"/>
+          <g stroke="#8ae9cb" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M240 181 375 110 375 214 240 287Z" fill="url(#right)"/>
+            <path d="M105 110 240 181 240 287 105 214Z" fill="url(#left)"/>
+            <path d="M240 42 375 110 240 181 105 110Z" fill="url(#top)"/>
+            <path d="M240 72 315 110 240 150 165 110Z" fill="#17343b"/>
+            <path d="M165 110 240 150 240 119 193 95Z" fill="#29665e"/>
+            <path d="M240 150 315 110 287 95 240 119Z" fill="#378b78"/>
+          </g>
+          <g fill="none" stroke="#a0f1d8" opacity=".45">
+            <path d="M105 132 240 203 375 132 M105 153 240 224 375 153 M105 174 240 245 375 174 M105 195 240 266 375 195"/>
+            <path d="M132 124 132 229 M159 138 159 244 M186 153 186 258 M213 167 213 273 M267 167 267 273 M294 153 294 258 M321 138 321 244 M348 124 348 229"/>
+          </g>
+          <g stroke="#78919e" stroke-width="1" opacity=".8"><path d="M65 60h15m-7.5-7.5v15 M405 302h15m-7.5-7.5v15"/></g>
+        </svg>
+        <div class="art-caption"><span>Modelo conceptual</span><span>Vista isométrica</span></div>
+      </div>
+    </div>
+    <section id="proyectos">
+      <div class="eyebrow">Portafolio</div>
+      <h2>Proyectos destacados</h2>
+      <p class="section-intro">Tres ejemplos de lo que puedes presentar en tu sitio.</p>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 300 165" aria-hidden="true">
+            <path d="m65 91 85-43 85 43-85 44Z" fill="#368c80"/>
+            <path d="m65 73 85-43 85 43-85 44Z" fill="#92e8ca"/>
+            <path d="m65 73 85 44v18L65 91Z" fill="#27665f"/>
+            <path d="m150 117 85-44v18l-85 44Z" fill="#3ba68c"/>
+            <ellipse cx="150" cy="73" rx="25" ry="12" fill="#1b303c"/>
+          </svg>
+          <div class="card-body"><h3>Pieza funcional</h3><p>Ejemplo de una pieza diseñada para fabricación digital.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 300 165" aria-hidden="true">
+            <path d="m84 105 66-35 66 35-66 34Z" fill="#337d78"/>
+            <path d="m84 64 66-35 66 35-66 35Z" fill="#9cebd1"/>
+            <path d="m84 64 66 35v40l-66-34Z" fill="#28645f"/>
+            <path d="m150 99 66-35v41l-66 34Z" fill="#3ba68c"/>
+            <path d="m100 74 50 27 50-27m-100 9 50 27 50-27m-100 9 50 27 50-27" fill="none" stroke="#87d6bf"/>
+          </svg>
+          <div class="card-body"><h3>Prototipo 3D</h3><p>Ejemplo de un volumen para estudiar formas y proporciones.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 300 165" aria-hidden="true">
+            <path d="m150 25 58 35 0 53-58 33-58-33V60Z" fill="#318c7d" stroke="#85e5c6"/>
+            <path d="m150 25 58 35-58 35-58-35Z" fill="#9cebd1"/>
+            <path d="m92 60 58 35v51l-58-33Z" fill="#28645f"/>
+            <path d="m150 44 31 17-31 19-31-19Z" fill="#1b303c"/>
+          </svg>
+          <div class="card-body"><h3>Diseño conceptual</h3><p>Ejemplo de una forma geométrica para una presentación visual.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="sobre" class="about">
+      <div><div class="eyebrow">Presentación</div><h2>Acerca de Guapuru3D</h2></div>
+      <p>Guapuru3D es un espacio dedicado al diseño 3D, los modelos digitales y la creación de prototipos.</p>
+    </section>
+    <section id="contacto" class="contact">
+      <div><div class="eyebrow">Contacto</div><h2>Hablemos de tu proyecto</h2><p class="section-intro">Escríbeme para consultar ideas y colaboraciones.</p></div>
+      <!-- Correo propuesto. Crea este buzón o sustituye la dirección antes de publicar. -->
+      <a class="button primary" href="mailto:hola@guapuru3d.com">Enviar correo</a>
+    </section>
+  </main>
+  <footer><div class="wrap">Guapuru3D · guapuru3d.com</div></footer>
+</body>
+</html>
