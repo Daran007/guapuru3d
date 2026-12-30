@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .cantidad{display:flex;align-items:center;gap:10px}
 .control{background:var(--l);color:var(--p);border:0;border-radius:6px;width:34px;height:34px}
 .pedido-panel label{display:block;margin:12px 0 4px}
-.pedido-panel input,.pedido-panel textarea{width:100%;border:1px solid var(--m);border-radius:6px;background:#fff;color:var(--t);padding:10px}
+.pedido-panel input,.pedido-panel textarea,.pedido-panel select{width:100%;border:1px solid var(--m);border-radius:6px;background:#fff;color:var(--t);padding:10px}
 .pedido-panel .btn{margin-top:14px}
 .pedido-total{font-weight:600;margin-top:16px}
 .ayuda{font-size:.9rem;margin-top:10px;color:#57445f}
@@ -115,6 +115,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     </div>
     <div class="pedido-panel">
       <h3>Datos del pedido</h3>
+      <label for="destino-whatsapp">¿Con quién quieres comunicarte?</label>
+      <select id="destino-whatsapp">
+        <option value="ventas">Ventas</option>
+        <option value="consultas">Consultas</option>
+      </select>
       <label for="nombre-cliente">Nombre (opcional)</label>
       <input id="nombre-cliente" maxlength="100" autocomplete="given-name">
       <label for="notas-pedido">Notas (opcional)</label>
@@ -153,6 +158,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 // CONFIGURACIÓN: número de WhatsApp de la tienda, con código de país y solo dígitos.
 // Ejemplo de formato para Bolivia: 591XXXXXXXX. Sustituye el texto vacío.
 const NUMERO = "59170830210";
+// Segundo número de WhatsApp, solo dígitos con código de país.
+const NUMERO_CONSULTAS = "";
 const MONEDA = "BOB";
 
 // Edita nombres, descripciones, categorías y precios. Usa null para precio a consultar.
@@ -168,7 +175,12 @@ const carrito = new Map();
 const catalogo = document.getElementById("catalogo");
 const lista = document.getElementById("cart-items");
 const estado = document.getElementById("estado-pedido");
-const numeroValido = () => /^[1-9]\d{7,14}$/.test(NUMERO);
+const numeroValido = numero => /^[1-9]\d{7,14}$/.test(numero);
+const destinos = { ventas: NUMERO, consultas: NUMERO_CONSULTAS };
+const selectorDestino = document.getElementById("destino-whatsapp");
+if (!numeroValido(NUMERO_CONSULTAS)) {
+  selectorDestino.querySelector('option[value="consultas"]').disabled = true;
+}
 const dinero = n => new Intl.NumberFormat("es-BO", {style:"currency", currency:MONEDA}).format(n);
 let filtro = "Todas";
 
@@ -181,13 +193,14 @@ function boton(texto, accion, clase = "btn") {
   return b;
 }
 
-function abrirWhatsApp(mensaje) {
-  if (!numeroValido()) {
+function abrirWhatsApp(mensaje, destino = "ventas") {
+  const numero = destinos[destino];
+  if (!numeroValido(numero)) {
     estado.textContent = "Configura el número de WhatsApp de la tienda en el código.";
     document.getElementById("carrito").scrollIntoView();
     return;
   }
-  const url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje);
+  const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
@@ -269,7 +282,8 @@ function pintarCarrito() {
 
 document.getElementById("enviar-pedido").addEventListener("click", () => {
   if (!carrito.size) { estado.textContent = "Añade al menos un producto."; return; }
-  if (!numeroValido()) { estado.textContent = "Configura el número de WhatsApp de la tienda en el código."; return; }
+  const destino = selectorDestino.value;
+  if (!numeroValido(destinos[destino])) { estado.textContent = "Este destino de WhatsApp aún no está configurado."; return; }
   const lineas = ["Hola Guapuru3D, quiero hacer un pedido.", "", "Pedido:"];
   let total = 0, pendientes = false;
   for (const p of PRODUCTOS) {
@@ -284,7 +298,7 @@ document.getElementById("enviar-pedido").addEventListener("click", () => {
   const notas = document.getElementById("notas-pedido").value.trim();
   if (nombre) lineas.push("Nombre: " + nombre);
   if (notas) lineas.push("Notas: " + notas);
-  abrirWhatsApp(lineas.join("\n"));
+  abrirWhatsApp(lineas.join("\n"), destino);
   estado.textContent = "Confirma el envío del mensaje en WhatsApp.";
 });
 
@@ -299,7 +313,7 @@ document.getElementById("ver-todos").addEventListener("click", () => {
   filtro = "Todas"; pintarCatalogo();
 });
 document.querySelectorAll(".wa").forEach(a => {
-  if (numeroValido()) {
+  if (numeroValido(NUMERO)) {
     a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Hola Guapuru3D, quiero cotizar un proyecto.");
     a.target = "_blank"; a.rel = "noopener noreferrer";
   } else {
