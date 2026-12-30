@@ -35,12 +35,37 @@ header p{margin-bottom:24px;max-width:42ch}
 footer{background:var(--p);color:#fff;font-size:.9rem}
 footer h3{margin-bottom:12px}
 footer a{display:block}
+
+/* Catálogo y pedidos */
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.btn{border:0}
+.secundaria{background:var(--l);color:var(--p)}
+.card{justify-content:space-between;text-align:center}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.card p{font-size:.9rem}
+.card strong{color:var(--p)}
+.chip{border:0;color:var(--t)}
+.catalogo-barra{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+.catalogo-barra button{background:var(--l);color:var(--p)}
+.pedido-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px}
+.pedido-panel{background:#fff;border:1px solid var(--l);border-radius:12px;padding:22px}
+.pedido-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--l)}
+.cantidad{display:flex;align-items:center;gap:10px}
+.control{background:var(--l);color:var(--p);border:0;border-radius:6px;width:34px;height:34px}
+.pedido-panel label{display:block;margin:12px 0 4px}
+.pedido-panel input,.pedido-panel textarea{width:100%;border:1px solid var(--m);border-radius:6px;background:#fff;color:var(--t);padding:10px}
+.pedido-panel .btn{margin-top:14px}
+.pedido-total{font-weight:600;margin-top:16px}
+.ayuda{font-size:.9rem;margin-top:10px;color:#57445f}
+
 </style>
 </head>
 <body>
 <nav>
   <a class="logo" href="#">Guapuru3D</a>
-  <div class="links"><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#opiniones">Opiniones</a></div>
+  <div class="links"><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#opiniones">Opiniones</a><a href="#carrito">Carrito (<span id="cart-count">0</span>)</a></div>
   <a class="btn wa" href="#">Cotizar</a>
 </nav>
 
@@ -54,11 +79,11 @@ footer a{display:block}
 </header>
 
 <section class="row">
-  <div class="chip" style="--f:#e3f2ec"><div class="fruit" style="--s:70px;--c:#2f8a62"></div>Llaveros</div>
-  <div class="chip" style="--f:#ece4fa"><div class="fruit" style="--s:70px"></div>Figuras</div>
-  <div class="chip" style="--f:#fbf0d9"><div class="fruit" style="--s:70px;--c:#c98a1e"></div>Macetas</div>
-  <div class="chip" style="--f:#f8e4ea"><div class="fruit" style="--s:70px;--c:#b0507a"></div>Regalos</div>
-  <div class="chip" style="--f:#e6e8fb"><div class="fruit" style="--s:70px;--c:#c0303a"></div>Repuestos</div>
+<button type="button" class="chip" data-categoria="Llaveros" style="--f:#e3f2ec"><span class="fruit" style="--s:70px;--c:#2f8a62" aria-hidden="true"></span>Llaveros</button>
+<button type="button" class="chip" data-categoria="Figuras" style="--f:#ece4fa"><span class="fruit" style="--s:70px;--c:#4a0d63" aria-hidden="true"></span>Figuras</button>
+<button type="button" class="chip" data-categoria="Macetas" style="--f:#fbf0d9"><span class="fruit" style="--s:70px;--c:#c98a1e" aria-hidden="true"></span>Macetas</button>
+<button type="button" class="chip" data-categoria="Regalos" style="--f:#f8e4ea"><span class="fruit" style="--s:70px;--c:#b0507a" aria-hidden="true"></span>Regalos</button>
+<button type="button" class="chip" data-categoria="Repuestos" style="--f:#e6e8fb"><span class="fruit" style="--s:70px;--c:#c0303a" aria-hidden="true"></span>Repuestos</button>
 </section>
 
 <section class="two" id="nosotros">
@@ -69,15 +94,37 @@ footer a{display:block}
   </div>
 </section>
 
+
 <section class="dark" id="productos">
   <h2>Los favoritos</h2>
-  <div class="cards">
-    <div class="card"><div class="fruit" style="--s:110px"></div><h3>Llavero con nombre</h3><a class="btn wa" href="#">Consultar precio</a></div>
-    <div class="card"><div class="fruit" style="--s:110px;--c:#b0507a"></div><h3>Figura personalizada</h3><a class="btn wa" href="#">Consultar precio</a></div>
-    <div class="card"><div class="fruit" style="--s:110px;--c:#c98a1e"></div><h3>Maceta geométrica</h3><a class="btn wa" href="#">Consultar precio</a></div>
-    <div class="card"><div class="fruit" style="--s:110px;--c:#2f8a62"></div><h3>Soporte para celular</h3><a class="btn wa" href="#">Consultar precio</a></div>
+  <div class="catalogo-barra">
+    <span id="filtro-activo">Todos los productos</span>
+    <button class="btn" id="ver-todos" type="button">Ver todos</button>
+    <a class="btn" href="#carrito">Ir al carrito</a>
+  </div>
+  <div class="cards" id="catalogo"></div>
+  <noscript>Activa JavaScript para usar el catálogo y el carrito.</noscript>
+</section>
+<section id="carrito">
+  <h2>Tu pedido</h2>
+  <div class="pedido-grid">
+    <div class="pedido-panel">
+      <h3>Carrito</h3>
+      <div id="cart-items" aria-live="polite"></div>
+      <div class="pedido-total" id="total-pedido"></div>
+    </div>
+    <div class="pedido-panel">
+      <h3>Datos del pedido</h3>
+      <label for="nombre-cliente">Nombre (opcional)</label>
+      <input id="nombre-cliente" maxlength="100" autocomplete="given-name">
+      <label for="notas-pedido">Notas (opcional)</label>
+      <textarea id="notas-pedido" rows="3" maxlength="500" placeholder="Nombre para el llavero, color o medidas"></textarea>
+      <button class="btn" type="button" id="enviar-pedido">Continuar por WhatsApp</button>
+      <p class="ayuda" id="estado-pedido" role="status">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
+    </div>
   </div>
 </section>
+
 
 <section id="opiniones">
   <h2>Lo que dicen nuestros clientes</h2>
@@ -90,9 +137,9 @@ footer a{display:block}
 <section id="categorias">
   <h2>Explora por categoría</h2>
   <div class="cards">
-    <div class="cat" style="--f:linear-gradient(#a3a58c,#6f7358)"><div class="fruit" style="--s:120px"></div><a class="btn wa" href="#">Decoración</a></div>
-    <div class="cat" style="--f:linear-gradient(#f4a582,#e5765c)"><div class="fruit" style="--s:120px;--c:#c98a1e"></div><a class="btn wa" href="#">Coleccionables</a></div>
-    <div class="cat" style="--f:linear-gradient(#e8c9a0,#c99a6b)"><div class="fruit" style="--s:120px;--c:#b0507a"></div><a class="btn wa" href="#">A medida</a></div>
+    <div class="cat" style="--f:linear-gradient(#a3a58c,#6f7358)"><div class="fruit" style="--s:120px"></div><button type="button" class="btn" data-categoria="Decoración">Decoración</button></div>
+    <div class="cat" style="--f:linear-gradient(#f4a582,#e5765c)"><div class="fruit" style="--s:120px;--c:#c98a1e"></div><button type="button" class="btn" data-categoria="Coleccionables">Coleccionables</button></div>
+    <div class="cat" style="--f:linear-gradient(#e8c9a0,#c99a6b)"><div class="fruit" style="--s:120px;--c:#b0507a"></div><button type="button" class="btn" data-categoria="A medida">A medida</button></div>
   </div>
 </section>
 
@@ -103,13 +150,166 @@ footer a{display:block}
 </footer>
 
 <script>
-// Cambia por tu número con código de país, sin + ni espacios
-const NUMERO = "59100000000";
-document.querySelectorAll(".wa").forEach(a => {
-  a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Hola Guapuru3D, quiero cotizar");
-  a.target = "_blank";
-  a.rel = "noopener";
+// CONFIGURACIÓN: número de WhatsApp de la tienda, con código de país y solo dígitos.
+// Ejemplo de formato para Bolivia: 591XXXXXXXX. Sustituye el texto vacío.
+const NUMERO = "59170830210";
+const MONEDA = "BOB";
+
+// Edita nombres, descripciones, categorías y precios. Usa null para precio a consultar.
+// imagen es opcional, por ejemplo imagen: "imagenes/llavero.jpg".
+const PRODUCTOS = [
+  { id:"llavero", nombre:"Llavero con nombre", descripcion:"Llavero personalizado con el nombre que elijas.", precio:null, categorias:["Llaveros","Regalos","A medida"], color:"#4a0d63" },
+  { id:"figura", nombre:"Figura personalizada", descripcion:"Figura 3D diseñada a partir de tu idea.", precio:null, categorias:["Figuras","Coleccionables","A medida"], color:"#b0507a" },
+  { id:"maceta", nombre:"Maceta geométrica", descripcion:"Maceta decorativa con diseño geométrico.", precio:null, categorias:["Macetas","Decoración","Regalos"], color:"#c98a1e" },
+  { id:"soporte", nombre:"Soporte para celular", descripcion:"Soporte de escritorio impreso en 3D.", precio:null, categorias:["Repuestos","A medida"], color:"#2f8a62" }
+];
+
+const carrito = new Map();
+const catalogo = document.getElementById("catalogo");
+const lista = document.getElementById("cart-items");
+const estado = document.getElementById("estado-pedido");
+const numeroValido = () => /^[1-9]\d{7,14}$/.test(NUMERO);
+const dinero = n => new Intl.NumberFormat("es-BO", {style:"currency", currency:MONEDA}).format(n);
+let filtro = "Todas";
+
+function boton(texto, accion, clase = "btn") {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = clase;
+  b.textContent = texto;
+  b.addEventListener("click", accion);
+  return b;
+}
+
+function abrirWhatsApp(mensaje) {
+  if (!numeroValido()) {
+    estado.textContent = "Configura el número de WhatsApp de la tienda en el código.";
+    document.getElementById("carrito").scrollIntoView();
+    return;
+  }
+  const url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function cambiar(id, delta) {
+  const n = (carrito.get(id) || 0) + delta;
+  if (n <= 0) carrito.delete(id);
+  else carrito.set(id, Math.min(n, 999));
+  pintarCarrito();
+  estado.textContent = "Revisa el pedido antes de continuar a WhatsApp.";
+}
+
+function pintarCatalogo() {
+  catalogo.replaceChildren();
+  const visibles = PRODUCTOS.filter(p => filtro === "Todas" || p.categorias.includes(filtro));
+  document.getElementById("filtro-activo").textContent = filtro === "Todas" ? "Todos los productos" : filtro;
+  for (const p of visibles) {
+    const card = document.createElement("article");
+    card.className = "card";
+    if (p.imagen) {
+      const img = document.createElement("img");
+      img.src = p.imagen;
+      img.alt = p.nombre;
+      img.loading = "lazy";
+      card.append(img);
+    } else {
+      const figura = document.createElement("div");
+      figura.className = "fruit";
+      figura.style.setProperty("--s", "110px");
+      figura.style.setProperty("--c", p.color);
+      figura.setAttribute("aria-hidden", "true");
+      card.append(figura);
+    }
+    const titulo = document.createElement("h3"); titulo.textContent = p.nombre;
+    const desc = document.createElement("p"); desc.textContent = p.descripcion;
+    const precio = document.createElement("strong");
+    precio.textContent = p.precio == null ? "Precio a consultar" : dinero(p.precio);
+    const agregar = boton("Añadir al carrito", () => {
+      cambiar(p.id, 1);
+      agregar.textContent = "Añadido · añadir más";
+    });
+    const consultar = boton("Consultar precio", () => abrirWhatsApp("Hola Guapuru3D, quisiera consultar el precio de " + p.nombre + "."), "btn secundaria");
+    card.append(titulo, desc, precio, agregar, consultar);
+    catalogo.append(card);
+  }
+  if (!visibles.length) catalogo.textContent = "No hay productos en esta categoría.";
+}
+
+function pintarCarrito() {
+  lista.replaceChildren();
+  let unidades = 0, total = 0, pendientes = false;
+  for (const p of PRODUCTOS) {
+    const n = carrito.get(p.id) || 0;
+    if (!n) continue;
+    unidades += n;
+    if (p.precio == null) pendientes = true;
+    else total += p.precio * n;
+    const row = document.createElement("div"); row.className = "pedido-fila";
+    const info = document.createElement("div");
+    const nombre = document.createElement("strong"); nombre.textContent = p.nombre;
+    const importe = document.createElement("div");
+    importe.textContent = p.precio == null ? "Precio a consultar" : dinero(p.precio * n);
+    info.append(nombre, importe);
+    const controles = document.createElement("div"); controles.className = "cantidad";
+    const menos = boton("−", () => cambiar(p.id, -1), "control");
+    menos.setAttribute("aria-label", "Quitar una unidad de " + p.nombre);
+    const mas = boton("+", () => cambiar(p.id, 1), "control");
+    mas.setAttribute("aria-label", "Añadir una unidad de " + p.nombre);
+    const cantidad = document.createElement("span"); cantidad.textContent = n;
+    controles.append(menos, cantidad, mas);
+    row.append(info, controles);
+    lista.append(row);
+  }
+  if (!unidades) lista.textContent = "Tu carrito está vacío.";
+  document.getElementById("cart-count").textContent = unidades;
+  document.getElementById("total-pedido").textContent = !unidades ? "" :
+    pendientes ? "Total por confirmar" + (total ? " · subtotal conocido: " + dinero(total) : "") :
+    "Total: " + dinero(total);
+}
+
+document.getElementById("enviar-pedido").addEventListener("click", () => {
+  if (!carrito.size) { estado.textContent = "Añade al menos un producto."; return; }
+  if (!numeroValido()) { estado.textContent = "Configura el número de WhatsApp de la tienda en el código."; return; }
+  const lineas = ["Hola Guapuru3D, quiero hacer un pedido.", "", "Pedido:"];
+  let total = 0, pendientes = false;
+  for (const p of PRODUCTOS) {
+    const n = carrito.get(p.id) || 0;
+    if (!n) continue;
+    if (p.precio == null) pendientes = true;
+    else total += p.precio * n;
+    lineas.push("• " + n + " × " + p.nombre + (p.precio == null ? " (precio a consultar)" : " — " + dinero(p.precio * n)));
+  }
+  lineas.push("", pendientes ? "Total por confirmar" : "Total: " + dinero(total));
+  const nombre = document.getElementById("nombre-cliente").value.trim();
+  const notas = document.getElementById("notas-pedido").value.trim();
+  if (nombre) lineas.push("Nombre: " + nombre);
+  if (notas) lineas.push("Notas: " + notas);
+  abrirWhatsApp(lineas.join("\n"));
+  estado.textContent = "Confirma el envío del mensaje en WhatsApp.";
 });
+
+document.querySelectorAll("[data-categoria]").forEach(b => {
+  b.addEventListener("click", () => {
+    filtro = b.dataset.categoria;
+    pintarCatalogo();
+    document.getElementById("productos").scrollIntoView();
+  });
+});
+document.getElementById("ver-todos").addEventListener("click", () => {
+  filtro = "Todas"; pintarCatalogo();
+});
+document.querySelectorAll(".wa").forEach(a => {
+  if (numeroValido()) {
+    a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Hola Guapuru3D, quiero cotizar un proyecto.");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+  } else {
+    a.href = "#carrito";
+    a.addEventListener("click", () => { estado.textContent = "Configura el número de WhatsApp de la tienda en el código."; });
+  }
+});
+pintarCatalogo();
+pintarCarrito();
+
 </script>
 </body>
 </html>
