@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guapuru3D | Diseño e impresión 3D</title>
+<link rel="icon" type="image/png" href="assets/Avatar.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--p:#3f0a55;--m:#a878c0;--l:#f3e6fb;--bg:#fbf8fd;--t:#1d1422}
@@ -60,11 +61,33 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pedido-total{font-weight:600;margin-top:16px}
 .ayuda{font-size:.9rem;margin-top:10px;color:#57445f}
 
+
+.carrito-popup[hidden]{display:none!important}
+.carrito-popup{position:fixed;right:20px;bottom:20px;z-index:1000;width:min(360px,calc(100% - 32px));max-height:min(75vh,560px);overflow:auto;background:#fff;color:var(--t);border:1px solid var(--m);border-radius:16px;padding:20px;box-shadow:0 10px 40px #3f0a5538}
+.popup-cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.popup-cabecera h3{color:var(--p);font-weight:600}
+.popup-cerrar{border:0;border-radius:50%;width:34px;height:34px;background:var(--l);color:var(--p);font-size:22px}
+.popup-aviso{color:#57445f;font-size:.9rem;margin:8px 0}
+.popup-lista{list-style:none;margin:12px 0}
+.popup-lista li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--l)}
+.popup-lista b{color:var(--p);white-space:nowrap}
+.popup-acciones{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:480px){.carrito-popup{right:16px;bottom:16px}}
+
+
+/* Identidad visual de Guapuru3D */
+nav{background:#f3eefb}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;width:clamp(155px,20vw,230px);height:auto}
+.logo-pie{display:block;width:min(165px,100%);height:auto;border-radius:10px;margin-bottom:12px}
+.popup-marca{display:flex;align-items:center;gap:10px}
+.sello-avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--m);object-fit:cover}
+@media(max-width:600px){.logo img{width:165px}}
 </style>
 </head>
 <body>
 <nav>
-  <a class="logo" href="#">Guapuru3D</a>
+  <a class="logo" href="#" aria-label="Guapuru3D, inicio"><img src="assets/3.png" alt="Guapuru3D · Productos personalizados en 3D"></a>
   <div class="links"><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#opiniones">Opiniones</a><a href="#carrito">Carrito (<span id="cart-count">0</span>)</a></div>
   <a class="btn wa" href="#">Cotizar</a>
 </nav>
@@ -149,11 +172,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </section>
 
 <footer class="two">
-  <div><h3>Guapuru3D</h3><p>Diseño e impresión 3D.</p></div>
+  <div><img class="logo-pie" src="assets/Principal.png" alt="Guapuru3D · Productos personalizados en 3D"><p>Diseño e impresión 3D.</p></div>
   <div><h3>Enlaces</h3><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a></div>
   <div><h3>Contacto</h3><a class="wa" href="#">WhatsApp</a><p>Bolivia</p></div>
 </footer>
 
+<aside id="popup-carrito" class="carrito-popup" aria-label="Resumen del carrito" hidden>
+  <div class="popup-cabecera">
+    <div class="popup-marca"><img src="assets/Avatar.png" alt="" class="sello-avatar"><h3>Tu carrito</h3></div>
+    <button type="button" class="popup-cerrar" id="cerrar-popup" aria-label="Cerrar ventana">×</button>
+  </div>
+  <p class="popup-aviso" id="aviso-popup" role="status"></p>
+  <ul class="popup-lista" id="lista-popup"></ul>
+  <div class="popup-acciones">
+    <a class="btn" href="#carrito" id="ver-carrito-popup">Ver pedido</a>
+    <button type="button" class="btn secundaria" id="seguir-comprando">Seguir eligiendo</button>
+  </div>
+</aside>
 <script>
 // CONFIGURACIÓN: número de WhatsApp de la tienda, con código de país y solo dígitos.
 // Ejemplo de formato para Bolivia: 591XXXXXXXX. Sustituye el texto vacío.
@@ -172,15 +207,63 @@ const PRODUCTOS = [
 ];
 
 const carrito = new Map();
+const CLAVE_CARRITO = "guapuru3d.carrito.v1";
+// Recuperar únicamente productos que siguen presentes en el catálogo.
+try {
+  const guardado = JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "[]");
+  if (Array.isArray(guardado)) {
+    for (const entrada of guardado) {
+      if (!Array.isArray(entrada)) continue;
+      const [id, cantidad] = entrada;
+      if (PRODUCTOS.some(p => p.id === id) && Number.isInteger(cantidad) && cantidad > 0) {
+        carrito.set(id, Math.min(cantidad, 999));
+      }
+    }
+  }
+} catch (_) { /* El navegador puede bloquear el almacenamiento. */ }
+function guardarCarrito() {
+  try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify([...carrito])); }
+  catch (_) { /* El carrito sigue disponible durante esta visita. */ }
+}
+const popup = document.getElementById("popup-carrito");
+function actualizarPopup() {
+  const listaPopup = document.getElementById("lista-popup");
+  listaPopup.replaceChildren();
+  for (const p of PRODUCTOS) {
+    const cantidad = carrito.get(p.id) || 0;
+    if (!cantidad) continue;
+    const fila = document.createElement("li");
+    const nombre = document.createElement("span"); nombre.textContent = p.nombre;
+    const unidades = document.createElement("b"); unidades.textContent = "× " + cantidad;
+    fila.append(nombre, unidades); listaPopup.append(fila);
+  }
+  if (!carrito.size) {
+    const vacio = document.createElement("li"); vacio.textContent = "Tu carrito está vacío.";
+    listaPopup.append(vacio);
+  }
+}
+function mostrarPopup(id) {
+  const producto = PRODUCTOS.find(p => p.id === id);
+  document.getElementById("aviso-popup").textContent = producto.nombre + " añadido al carrito.";
+  actualizarPopup();
+  popup.hidden = false;
+}
+function cerrarPopup() { popup.hidden = true; }
+document.getElementById("cerrar-popup").addEventListener("click", cerrarPopup);
+document.getElementById("seguir-comprando").addEventListener("click", cerrarPopup);
+document.getElementById("ver-carrito-popup").addEventListener("click", cerrarPopup);
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarPopup(); });
 const catalogo = document.getElementById("catalogo");
 const lista = document.getElementById("cart-items");
 const estado = document.getElementById("estado-pedido");
 const numeroValido = numero => /^[1-9]\d{7,14}$/.test(numero);
 const destinos = { ventas: NUMERO, consultas: NUMERO_CONSULTAS };
 const selectorDestino = document.getElementById("destino-whatsapp");
-if (!numeroValido(NUMERO_CONSULTAS)) {
-  selectorDestino.querySelector('option[value="consultas"]').disabled = true;
-}
+selectorDestino.addEventListener("change", () => {
+  estado.textContent = numeroValido(destinos[selectorDestino.value])
+    ? "Revisa el mensaje en WhatsApp antes de enviarlo."
+    : "El WhatsApp de Consultas todavía no está configurado.";
+});
 const dinero = n => new Intl.NumberFormat("es-BO", {style:"currency", currency:MONEDA}).format(n);
 let filtro = "Todas";
 
@@ -208,7 +291,10 @@ function cambiar(id, delta) {
   const n = (carrito.get(id) || 0) + delta;
   if (n <= 0) carrito.delete(id);
   else carrito.set(id, Math.min(n, 999));
+  guardarCarrito();
   pintarCarrito();
+  if (delta > 0) mostrarPopup(id);
+  else if (!popup.hidden) actualizarPopup();
   estado.textContent = "Revisa el pedido antes de continuar a WhatsApp.";
 }
 
