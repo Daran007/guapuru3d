@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guapuru3D | Diseño e impresión 3D</title>
+<meta name="description" content="Guapuru3D en Bolivia. Diseño e impresión 3D de llaveros personalizados, figuras, macetas y piezas a medida. Consulta y pide por WhatsApp.">
+<link rel="canonical" href="https://guapuru3d.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guapuru3D | Diseño e impresión 3D">
+<meta property="og:description" content="Productos personalizados en 3D. Consulta tu proyecto por WhatsApp.">
+<meta property="og:url" content="https://guapuru3d.com/">
+<meta property="og:image" content="https://guapuru3d.com/assets/Principal.png">
 <link rel="icon" type="image/png" href="assets/Avatar.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +87,28 @@ nav{background:#f3eefb}
 .logo{display:inline-flex;align-items:center}
 .logo img{display:block;width:clamp(155px,20vw,230px);height:auto}
 .logo-pie{display:block;width:min(165px,100%);height:auto;border-radius:10px;margin-bottom:12px}
+.redes-sociales{grid-column:1/-1;border-top:1px solid #ffffff55;padding-top:20px}
+.redes-sociales h3{margin-bottom:14px}
+.redes-lista{display:flex;flex-wrap:wrap;gap:12px}
+.social-link{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1.5px solid #fff;border-radius:999px;color:#fff;font-size:.9rem;line-height:1.3;transition:background .18s,color .18s}
+.social-link svg{width:19px;height:19px;flex:none}
+.social-link:hover,.social-link:focus-visible{background:#fff;color:var(--p)}
+.social-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.social-link{transition:none}}
+/* Pie de página compacto */
+footer.two{padding:22px max(20px,calc(50% - 540px));gap:16px;align-items:center;line-height:1.4}
+footer h3{font-size:1rem;margin-bottom:6px}
+footer p,footer a{font-size:.85rem}
+footer .logo-pie{width:100px;margin-bottom:5px;border-radius:6px}
+footer .redes-sociales{padding-top:12px}
+footer .redes-sociales h3{margin-bottom:8px}
+footer .redes-lista{gap:8px}
+footer .social-link{padding:6px 11px;font-size:.8rem;gap:6px}
+footer .social-link svg{width:16px;height:16px}
+@media(max-width:600px){
+  footer.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 20px}
+  footer .logo-pie{width:88px}
+}
 .popup-marca{display:flex;align-items:center;gap:10px}
 .sello-avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--m);object-fit:cover}
 @media(max-width:600px){.logo img{width:165px}}
@@ -89,12 +118,14 @@ nav{background:#f3eefb}
 <nav>
   <a class="logo" href="#" aria-label="Guapuru3D, inicio"><img src="assets/3.png" alt="Guapuru3D · Productos personalizados en 3D"></a>
   <div class="links"><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#opiniones">Opiniones</a><a href="#carrito">Carrito (<span id="cart-count">0</span>)</a></div>
+  <a class="btn wa" href="#">Cotizar</a>
 </nav>
 
 <header class="two">
   <div>
     <h1>Tus ideas, impresas en tres dimensiones.</h1>
     <p>Diseñamos e imprimimos figuras, regalos y piezas a medida. Envíanos una foto o un boceto y lo hacemos realidad.</p>
+    <a class="btn wa" href="#">Pedir por WhatsApp</a>
   </div>
   <div class="arch" role="img" aria-label="Guapurú impreso en 3D"><div class="fruit"></div></div>
 </header>
@@ -111,7 +142,7 @@ nav{background:#f3eefb}
   <div class="arch"><div class="fruit" style="--s:130px;--c:#8a3aa8"></div></div>
   <div>
     <h2>Hecho capa por capa, pensado para ti</h2>
-    <p>Modelamos cada diseño y lo imprimimos con cuidado en los detalles.</p>
+    <p>En Guapuru3D tomamos el nombre del fruto morado de nuestra tierra. Modelamos cada diseño y lo imprimimos con cuidado en los detalles.</p>
   </div>
 </section>
 
@@ -173,6 +204,28 @@ nav{background:#f3eefb}
   <div><img class="logo-pie" src="assets/Principal.png" alt="Guapuru3D · Productos personalizados en 3D"><p>Diseño e impresión 3D.</p></div>
   <div><h3>Enlaces</h3><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#categorias">Categorías</a></div>
   <div><h3>Contacto</h3><a class="wa" href="#">WhatsApp</a><p>Bolivia</p></div>
+  <div class="redes-sociales">
+    <h3>Síguenos</h3>
+    <!-- Sustituye cada href por el enlace de tu perfil oficial. -->
+    <div class="redes-lista" aria-label="Redes sociales">
+      <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.2-2.9-.2-2.9 0-4.8 1.8-4.8 5v2.2H6.3V13h3.2v9z"/></svg>
+        Facebook
+      </a>
+      <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v13a4.5 4.5 0 1 1-4.5-4.5H11v3H9.5a1.5 1.5 0 1 0 1.5 1.5V3h3c.5 3.2 2.1 4.9 5.5 5.3v3c-2.4-.2-4.3-1-5.5-2.4"/></svg>
+        TikTok
+      </a>
+      <a class="social-link" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.05-.82-.01-1.8.2-2.7l1.28-5.42s-.32-.65-.32-1.6c0-1.5.87-2.62 1.96-2.62.92 0 1.36.69 1.36 1.51 0 .92-.59 2.29-.89 3.56-.25 1.07.54 1.94 1.6 1.94 1.92 0 3.4-2.03 3.4-4.96 0-2.59-1.86-4.4-4.52-4.4-3.08 0-4.9 2.31-4.9 4.7 0 .93.36 1.92.8 2.45.08.1.1.18.08.28l-.3 1.2c-.05.2-.17.25-.4.15-1.47-.68-2.39-2.8-2.39-4.5 0-3.66 2.66-7.03 7.67-7.03 4.03 0 7.16 2.87 7.16 6.7 0 4-2.52 7.23-6.03 7.23-1.18 0-2.28-.61-2.65-1.34l-.72 2.72a12 12 0 0 1-1.22 2.57A10 10 0 1 0 12 2z"/></svg>
+        Pinterest
+      </a>
+    </div>
+  </div>
 </footer>
 
 <aside id="popup-carrito" class="carrito-popup" aria-label="Resumen del carrito" hidden>
